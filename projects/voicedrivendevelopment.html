@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/favicon-180.png">
+  <title>VoiceDrivenDevelopment · Carl-Emil Kjellstrand</title>
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="hero">
+    <img src="../assets/voicedrivendevelopment.png" alt="">
+    <div class="over wrap">
+      <a class="back" href="../index.html#projects">Carl-Emil Kjellstrand</a>
+      <h1>VoiceDrivenDevelopment</h1>
+      <p>Talk to it, it builds a prototype, you check every claim it makes, and every claim you confirm becomes a test.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="glance">
+      <div><b>Stack</b>TypeScript, Fastify, React, Playwright, Claude Code</div>
+      <div><b>Platform</b>Browser, Windows 11</div>
+      <div><b>Started</b>2026</div>
+      <div><b>Status</b><span class="status active">Active<time datetime="2026-11-30" title="Last commit">2026-11-30</time></span></div>
+      <div><b>Links</b><a href="https://github.com/carlemil/VoiceDrivenDevelopment">GitHub</a> · <a href="https://carlemil.github.io/VoiceDrivenDevelopment/">Homepage</a></div>
+    </div>
+
+    <section class="cs">
+      <div>
+        <div class="kicker">The idea</div>
+        <h2>Claims you check, not summaries you trust</h2>
+        <p>A local web app between me and Claude Code, run headless on my own login. I say or type what I want, the builder asks at most three questions, writes a working prototype and shows it live in the middle of the page. Then it has to prove itself: it lists concrete, observable claims — "Pressing Add with an empty box shows <i>Please enter a todo title.</i>" — each with steps to check it.</p>
+        <p>I mark each one <i>Works</i>, <i>Fails</i> with a comment, <i>Skip</i>, or <i>Outdated</i>. New requests queue up until every claim has a verdict.</p>
+      </div>
+      <button class="zoom" popovertarget="voicedrivendevelopment-full" aria-label="Show full size: Conversation, live prototype, claims, tests and decisions">
+        <img class="media" src="../assets/voicedrivendevelopment.png" alt="Conversation, live prototype, claims, tests and decisions">
+      </button>
+      <div id="voicedrivendevelopment-full" class="lightbox" popover>
+        <button class="zoom-out" popovertarget="voicedrivendevelopment-full" popovertargetaction="hide" aria-label="Close">
+          <img src="../assets/voicedrivendevelopment.png" alt="Conversation, live prototype, claims, tests and decisions, full size">
+        </button>
+      </div>
+    </section>
+
+    <section class="cs text">
+      <div>
+        <div class="kicker">The tests</div>
+        <h2>Every confirmed claim keeps guarding</h2>
+        <p>Each confirmed claim gets its own test, written against what the program shows — roles, labels and text — and the whole suite runs after every build. Restructuring the code leaves them green. When a rename breaks one, the builder may change only how the test finds the element, and I review that change. A claim the builder means to replace names the one it replaces, and the old test goes once I confirm the new one.</p>
+        <p>Every message, answer, verdict and decision goes into an append-only log and a readable <code>DECISIONS.md</code>, which the builder rereads on every build, so a rejected approach stays rejected. Each project has its own git repository with one commit per step.</p>
+      </div>
+    </section>
+
+    <section class="cs text">
+      <div>
+        <div class="kicker">The stack</div>
+        <h2>Any stack, described in one file</h2>
+        <p>How a project is installed, checked, started and tested lives in its <code>stack.json</code>: plain commands, how to tell the program is up, what the preview is, which test report it writes (Playwright JSON, JUnit XML or TAP) and which files each step may write. Vite + React with an Express API is one ready preset. Or the builder picks the stack itself — a Godot game, a Rust program, a command-line tool — and proposes a manifest; a card lists every command and program it will run, and it runs once I press <b>Approve stack</b>.</p>
+      </div>
+    </section>
+
+    <section class="cs text">
+      <div>
+        <div class="kicker">The lane</div>
+        <h2>Files only, inside the lines</h2>
+        <p>The builder reads and edits files; the host runs every command from the manifest itself. A PreToolUse hook keeps each step to its own files — the app while building, the tests while writing tests, the locator files while repairing — and a git check after each run undoes anything outside those rules. Tests run against a separate copy of the prototype, so the data I am checking in the browser stays put, and everything binds to <code>127.0.0.1</code>.</p>
+      </div>
+    </section>
+
+    <section class="cs text">
+      <div>
+        <div class="kicker">The testing</div>
+        <h2>The whole round, driven through its own UI</h2>
+        <p>Two <a href="https://playwright.dev/">Playwright</a> smoke tests drive the host through the browser against a scripted stand-in builder, so a full run costs no Claude usage. One creates a web project, dictates a request through the microphone button, answers the questions, checks the claims, then has tests written, refactors and repairs a test. The other lets the builder choose a Node command-line stack: a proposal rejected, the next one approved, then claims, tests read from a TAP report, a refactor and a locator repair.</p>
+      </div>
+    </section>
+
+    <div class="links">
+      <a class="btn primary" href="https://github.com/carlemil/VoiceDrivenDevelopment">GitHub</a>
+      <a class="btn" href="https://carlemil.github.io/VoiceDrivenDevelopment/">Homepage</a>
+    </div>
+    <p class="related">Related: <a href="tickets.html">Tickets</a></p>
+  </main>
+
+  <footer><p>Built with GitHub Pages · <a href="https://github.com/carlemil/homepage">source</a></p></footer>
+</body>
+</html>

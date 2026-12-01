@@ -14,7 +14,7 @@
     <div class="over wrap">
       <a class="back" href="../index.html#projects">Carl-Emil Kjellstrand</a>
       <h1>VoiceDrivenDevelopment</h1>
-      <p>Talk to it, it builds a prototype, you check every claim it makes, and every claim you confirm becomes a test.</p>
+      <p>Talk to it, it builds a web prototype, you check every claim it makes, and every claim you confirm becomes a test.</p>
     </div>
   </header>
 
@@ -23,7 +23,7 @@
       <div><b>Stack</b>TypeScript, Fastify, React, Playwright, Claude Code</div>
       <div><b>Platform</b>Browser, Windows 11</div>
       <div><b>Started</b>2026</div>
-      <div><b>Status</b><span class="status active">Active<time datetime="2026-11-30" title="Last commit">2026-11-30</time></span></div>
+      <div><b>Status</b><span class="status active">Active<time datetime="2026-12-01" title="Last commit">2026-12-01</time></span></div>
       <div><b>Links</b><a href="https://github.com/carlemil/VoiceDrivenDevelopment">GitHub</a> · <a href="https://carlemil.github.io/VoiceDrivenDevelopment/">Homepage</a></div>
     </div>
 
@@ -31,41 +31,74 @@
       <div>
         <div class="kicker">The idea</div>
         <h2>Claims you check, not summaries you trust</h2>
-        <p>A local web app between me and Claude Code, run headless on my own login. I say or type what I want, the builder asks at most three questions, writes a working prototype and shows it live in the middle of the page. Then it has to prove itself: it lists concrete, observable claims — "Pressing Add with an empty box shows <i>Please enter a todo title.</i>" — each with steps to check it.</p>
-        <p>I mark each one <i>Works</i>, <i>Fails</i> with a comment, <i>Skip</i>, or <i>Outdated</i>. New requests queue up until every claim has a verdict.</p>
+        <p>A local web app between me and Claude Code, run headless on my own login. I say or type what I want, the builder writes a small full-stack prototype — Vite + React with an Express API and real storage — and shows it live in the middle of the page. Then it has to prove itself: it lists concrete, observable claims — "Pressing Add with an empty box shows <i>Please enter a todo title.</i>" — each with steps to check it.</p>
+        <p>I mark each one <i>Works</i>, <i>Fails</i> with a comment, <i>Skip</i>, or <i>Outdated by my messages</i>. New requests queue up until every claim has a verdict. Backend claims come with an API log filter that shows the exact request, and <b>Restart API</b> proves the data survives.</p>
       </div>
-      <button class="zoom" popovertarget="voicedrivendevelopment-full" aria-label="Show full size: Conversation, live prototype, claims, tests and decisions">
-        <img class="media" src="../assets/voicedrivendevelopment.png" alt="Conversation, live prototype, claims, tests and decisions">
+      <button class="zoom" popovertarget="voicedrivendevelopment-full" aria-label="Show full size: Claims waiting for verdicts beside the live prototype and the API log">
+        <img class="media" src="../assets/voicedrivendevelopment-claims.png" alt="Claims waiting for verdicts beside the live prototype and the API log">
       </button>
       <div id="voicedrivendevelopment-full" class="lightbox" popover>
         <button class="zoom-out" popovertarget="voicedrivendevelopment-full" popovertargetaction="hide" aria-label="Close">
-          <img src="../assets/voicedrivendevelopment.png" alt="Conversation, live prototype, claims, tests and decisions, full size">
+          <img src="../assets/voicedrivendevelopment-claims.png" alt="Claims waiting for verdicts beside the live prototype and the API log, full size">
+        </button>
+      </div>
+    </section>
+
+    <section class="cs flip">
+      <div>
+        <div class="kicker">The conversation</div>
+        <h2>Say it, answer at most three questions</h2>
+        <p>The microphone button beside <b>Send</b> dictates into the message box with the browser's speech recognition, so I can fix a misheard word before sending. The builder asks at most three questions, about things that matter such as the data model; my answers become requirements, and the smaller choices it makes itself are listed as assumptions I can revoke.</p>
+        <p>One status line at the top says what is happening and for how long, and a step rail under it shows where the round is — blue while the builder works, amber when it is my turn. I can keep typing and trying the prototype meanwhile; messages queue up.</p>
+      </div>
+      <button class="zoom" popovertarget="voicedrivendevelopment-full-2" aria-label="Show full size: The builder's questions, answered with radio buttons">
+        <img class="media" src="../assets/voicedrivendevelopment-questions.png" alt="The builder's questions, answered with radio buttons">
+      </button>
+      <div id="voicedrivendevelopment-full-2" class="lightbox" popover>
+        <button class="zoom-out" popovertarget="voicedrivendevelopment-full-2" popovertargetaction="hide" aria-label="Close">
+          <img src="../assets/voicedrivendevelopment-questions.png" alt="The builder's questions, answered with radio buttons, full size">
+        </button>
+      </div>
+    </section>
+
+    <section class="cs">
+      <div>
+        <div class="kicker">The tests</div>
+        <h2>Every confirmed claim keeps guarding</h2>
+        <p>Each confirmed claim gets its own Playwright test, written against what the program shows — roles, labels and text — and the whole suite runs after every build. Restructuring the code leaves them green. When a rename breaks one, the builder may change only how the test finds the element; I see the diff and accept or reject it. A test that could not be written yet is retried once a later run passes, or on <b>Write test again</b>.</p>
+        <p>A claim the builder means to replace names the one it replaces, and the old test goes once I confirm the new one. Every message, answer, verdict and decision goes into an append-only log and a readable <code>DECISIONS.md</code>, which the builder rereads on every build, so a rejected approach stays rejected. Each project has its own git repository with one commit per step.</p>
+      </div>
+      <button class="zoom" popovertarget="voicedrivendevelopment-full-3" aria-label="Show full size: A locator repair diff waiting for review after a rename">
+        <img class="media" src="../assets/voicedrivendevelopment-repair.png" alt="A locator repair diff waiting for review after a rename">
+      </button>
+      <div id="voicedrivendevelopment-full-3" class="lightbox" popover>
+        <button class="zoom-out" popovertarget="voicedrivendevelopment-full-3" popovertargetaction="hide" aria-label="Close">
+          <img src="../assets/voicedrivendevelopment-repair.png" alt="A locator repair diff waiting for review after a rename, full size">
+        </button>
+      </div>
+    </section>
+
+    <section class="cs flip">
+      <div>
+        <div class="kicker">The workspace</div>
+        <h2>Panels where I want them, the rest behind the cogwheel</h2>
+        <p>Columns and panels resize, drag to any place in any column and fold by their title, and the page remembers the layout. Everything outside a round sits in the cogwheel menu: the project list, <b>Create project…</b> and <b>Delete project…</b> (which moves the folder to <code>.projects/.deleted</code>), <b>Reload prototype</b>, <b>Restart API</b>, <b>Open in tab</b>, <b>Auto-restart</b> for the host itself and <b>Reset layout</b>.</p>
+      </div>
+      <button class="zoom" popovertarget="voicedrivendevelopment-full-4" aria-label="Show full size: The Settings menu with the project list and prototype actions">
+        <img class="media" src="../assets/voicedrivendevelopment-settings.png" alt="The Settings menu with the project list and prototype actions">
+      </button>
+      <div id="voicedrivendevelopment-full-4" class="lightbox" popover>
+        <button class="zoom-out" popovertarget="voicedrivendevelopment-full-4" popovertargetaction="hide" aria-label="Close">
+          <img src="../assets/voicedrivendevelopment-settings.png" alt="The Settings menu with the project list and prototype actions, full size">
         </button>
       </div>
     </section>
 
     <section class="cs text">
       <div>
-        <div class="kicker">The tests</div>
-        <h2>Every confirmed claim keeps guarding</h2>
-        <p>Each confirmed claim gets its own test, written against what the program shows — roles, labels and text — and the whole suite runs after every build. Restructuring the code leaves them green. When a rename breaks one, the builder may change only how the test finds the element, and I review that change. A claim the builder means to replace names the one it replaces, and the old test goes once I confirm the new one.</p>
-        <p>Every message, answer, verdict and decision goes into an append-only log and a readable <code>DECISIONS.md</code>, which the builder rereads on every build, so a rejected approach stays rejected. Each project has its own git repository with one commit per step.</p>
-      </div>
-    </section>
-
-    <section class="cs text">
-      <div>
-        <div class="kicker">The stack</div>
-        <h2>Any stack, described in one file</h2>
-        <p>How a project is installed, checked, started and tested lives in its <code>stack.json</code>: plain commands, how to tell the program is up, what the preview is, which test report it writes (Playwright JSON, JUnit XML or TAP) and which files each step may write. Vite + React with an Express API is one ready preset. Or the builder picks the stack itself — a Godot game, a Rust program, a command-line tool — and proposes a manifest; a card lists every command and program it will run, and it runs once I press <b>Approve stack</b>.</p>
-      </div>
-    </section>
-
-    <section class="cs text">
-      <div>
         <div class="kicker">The lane</div>
-        <h2>Files only, inside the lines</h2>
-        <p>The builder reads and edits files; the host runs every command from the manifest itself. A PreToolUse hook keeps each step to its own files — the app while building, the tests while writing tests, the locator files while repairing — and a git check after each run undoes anything outside those rules. Tests run against a separate copy of the prototype, so the data I am checking in the browser stays put, and everything binds to <code>127.0.0.1</code>.</p>
+        <h2>One fixed stack, files only</h2>
+        <p>Every project starts from the same template: a Vite + React + TypeScript frontend and an Express + TypeScript backend with JSON-file storage. The builder reads and edits files; the host runs <code>npm install</code>, the type checks and the tests itself. A PreToolUse hook keeps each step to its own files — the app while building, the tests while writing tests, the locator files while repairing — and a git check after each run undoes anything outside those rules. Tests run against a separate copy of the prototype, so the data I am checking in the browser stays put, and everything binds to <code>127.0.0.1</code>.</p>
       </div>
     </section>
 
@@ -73,7 +106,7 @@
       <div>
         <div class="kicker">The testing</div>
         <h2>The whole round, driven through its own UI</h2>
-        <p>Two <a href="https://playwright.dev/">Playwright</a> smoke tests drive the host through the browser against a scripted stand-in builder, so a full run costs no Claude usage. One creates a web project, dictates a request through the microphone button, answers the questions, checks the claims, then has tests written, refactors and repairs a test. The other lets the builder choose a Node command-line stack: a proposal rejected, the next one approved, then claims, tests read from a TAP report, a refactor and a locator repair.</p>
+        <p>A <a href="https://playwright.dev/">Playwright</a> smoke test drives the host through the browser against a scripted stand-in builder, so a full run costs no Claude usage. It creates a project, dictates a request through the microphone button, answers the questions, adds a todo, restarts the API and reloads, checks the claims, has tests written, refactors with the tests untouched, and accepts a locator repair after a rename. The screenshots on this page come from that same scripted round.</p>
       </div>
     </section>
 

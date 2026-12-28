@@ -54,7 +54,8 @@ same way.
   whole card linking to `projects/<name>.html`. Each has a `.thumb` (an image,
   a `video` with `#t=2`, or a `.placeholder` div with two letters), a `.lang` tag,
   a `.status` (`active` or `inactive`, which drives the colored status dot via
-  CSS), a one-sentence summary, and a "Read more" label.
+  CSS; `dead`, a hollow grey dot, marks a project that has ended and is set by
+  hand, with its card last), a one-sentence summary, and a "Read more" label.
 
 - **Project pages** are case studies: a `.hero` image (or `.hero.plain` without
   one), an `.glance` facts box (stack, platforms, started, status, links), then

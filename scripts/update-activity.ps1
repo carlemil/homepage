@@ -2,10 +2,10 @@
 # which the cloud routine cannot read. Reads the local clones; active = commit within 14 days.
 # Run from anywhere: powershell -File scripts\update-activity.ps1
 # If a project flips status, move its card so active cards stay first.
+# TaleBindery is left out: it is marked Dead by hand, and its card sits last.
 $root = Split-Path $PSScriptRoot -Parent
 $repos = @{
   'elev8'       = 'D:\source\elev8'
-  'talebindery' = 'D:\source\MyStoryGenerator'
 }
 $cutoff = (Get-Date).AddDays(-14).Date
 
